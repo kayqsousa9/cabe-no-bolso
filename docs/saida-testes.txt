@@ -1,0 +1,88 @@
+
+== Caso principal (seção 4) ==
+[OK]    Ana / Transporte                              esperado=3000     obtido=3000    
+[OK]    Ana / Almoço                                  esperado=2000     obtido=2000    
+[OK]    Ana / Atividade recreativa                    esperado=1500     obtido=1500    
+[OK]    Ana / Sobremesa                               esperado=1000     obtido=1000    
+[OK]    Ana total                                     esperado=7500     obtido=7500    
+[OK]    Bruno / Transporte                            esperado=3000     obtido=3000    
+[OK]    Bruno / Almoço                                esperado=2000     obtido=2000    
+[OK]    Bruno / Atividade recreativa                  esperado=0        obtido=0       
+[OK]    Bruno / Sobremesa                             esperado=1000     obtido=1000    
+[OK]    Bruno total                                   esperado=6000     obtido=6000    
+[OK]    Carla / Transporte                            esperado=3000     obtido=3000    
+[OK]    Carla / Almoço                                esperado=2000     obtido=2000    
+[OK]    Carla / Atividade recreativa                  esperado=1500     obtido=1500    
+[OK]    Carla / Sobremesa                             esperado=1000     obtido=1000    
+[OK]    Carla total                                   esperado=7500     obtido=7500    
+[OK]    Custo total                                   esperado=21000    obtido=21000   
+[OK]    Ana excede                                    esperado=500      obtido=500     
+[OK]    Bruno excede (igual ao limite = dentro)       esperado=0        obtido=0       
+[OK]    Carla excede                                  esperado=500      obtido=500     
+
+== Centavos no rateio ==
+[OK]    Código 1                                      esperado=3334     obtido=3334    
+[OK]    Código 2                                      esperado=3333     obtido=3333    
+[OK]    Código 3                                      esperado=3333     obtido=3333    
+[OK]    Soma                                          esperado=10000    obtido=10000   
+
+== Entrada ou vínculo inválido ==
+[OK]    Despesa sem participantes                     recusado: Selecione pelo menos um participante para a despesa.
+[OK]    Valor negativo                                recusado: O valor da despesa deve ser maior que zero.
+[OK]    Valor zero                                    recusado: O valor da despesa deve ser maior que zero.
+[OK]    Descrição vazia                               recusado: A descrição da despesa não pode ficar vazia.
+[OK]    Participante repetido                         recusado: Há participantes repetidos na despesa.
+[OK]    Participante inexistente                      recusado: Participante de código 9 não encontrado.
+[OK]    Código duplicado                              recusado: Já existe participante com o código 1.
+[OK]    Nome vazio                                    recusado: O nome do participante não pode ficar vazio.
+[OK]    Orçamento negativo                            recusado: O orçamento deve ser maior ou igual a zero.
+[OK]    Valor em texto inválido                       recusado: Valor inválido: abc
+[OK]    Campo de valor vazio                          recusado: Informe um valor.
+[OK]    Editar com valor negativo                     recusado: O valor da despesa deve ser maior que zero.
+[OK]    Quantidade de despesas inalterada             esperado=4        obtido=4       
+[OK]    Custo total inalterado                        esperado=21000    obtido=21000   
+[OK]    Orçamento de Ana inalterado                   esperado=7000     obtido=7000    
+
+== Alteração de orçamento ==
+[OK]    Custo de Ana mantido                          esperado=7500     obtido=7500    
+[OK]    Ana agora dentro do limite                    esperado=0        obtido=0       
+
+== Exclusão de despesa ==
+[OK]    Total do código 1                             esperado=6000     obtido=6000    
+[OK]    Total do código 2                             esperado=6000     obtido=6000    
+[OK]    Total do código 3                             esperado=6000     obtido=6000    
+[OK]    Custo total                                   esperado=18000    obtido=18000   
+
+== Exclusão de participante com vínculo ==
+[OK]    Excluir Bruno com despesas vinculadas         recusado: Não é possível excluir Bruno: há despesas vinculadas (ex.: Transporte).
+[OK]    Participantes inalterados                     esperado=3        obtido=3       
+[OK]    Participante sem vínculo excluído             esperado=3        obtido=3       
+
+== Salvar e reiniciar ==
+[OK]    Participantes recuperados                     esperado=3        obtido=3       
+[OK]    Despesas recuperadas                          esperado=4        obtido=4       
+[OK]    Custo total recuperado                        esperado=21000    obtido=21000   
+[OK]    Total de Bruno recuperado                     esperado=6000     obtido=6000    
+[OK]    Vínculo despesa-participante preservado       esperado=1        obtido=1       
+[OK]    Alteração reflete na despesa                  esperado=1        obtido=1       
+
+== Problema no arquivo ==
+[OK]    Arquivo ausente                               mensagem: Arquivo não encontrado: nao-existe-123.cnb
+[OK]    Arquivo inválido                              mensagem: Arquivo inválido ou corrompido: cnb-invalido14462461383492215757.cnb
+[OK]    Inicia com planejamento vazio                 esperado=0        obtido=0       
+[OK]    Planejamento em uso preservado após falha     esperado=1        obtido=1       
+
+== Simulador (seção 7) ==
+[OK]    Possui solução                                esperado=1        obtido=1       
+[OK]    Retira só a sobremesa                         esperado=1        obtido=1       
+[OK]    Ana                                           esperado=6500     obtido=6500    
+[OK]    Bruno                                         esperado=5000     obtido=5000    
+[OK]    Carla                                         esperado=6500     obtido=6500    
+[OK]    Total                                         esperado=18000    obtido=18000   
+[OK]    Original preservado                           esperado=21000    obtido=21000   
+
+== Simulador sem solução ==
+[OK]    Sem solução                                   esperado=0        obtido=0       
+[OK]    Essenciais de Ana excedem R$ 10,00            esperado=1000     obtido=1000    
+
+Resultado: 66 aprovados, 0 reprovados.
